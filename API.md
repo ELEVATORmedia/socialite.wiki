@@ -17,6 +17,10 @@ This algorithm will attempt to extract the username from a url by parsing out ur
 
 1. Using the `<` replaced string, split this array by this delimiter, filter out the empty slots and return the first member of this array. This is done to avoid potential duplicate inputs. Using this approach, only the first unique instance is returned.
 
+### A note on the aforementioned algorithm
+
+At the time this package was written, the algorithm did a good job of exporting the proper social media username from each URL. And even though all extensive unit tests pass for our written API, the algorithm itself, in my opinion, could be more eloquently written. If you have any ideas on how to approach this, please contribute!
+
 ## API
 
 ### `plunge(rawInput<string>, singleOperation<boolean>)`
