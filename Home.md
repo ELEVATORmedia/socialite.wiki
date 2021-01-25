@@ -1,13 +1,5 @@
 Welcome to the `french-press` wiki!
 
--   [Purpose](#purpose)
--   [Basic Usage](#Basic-Usage)
--   [Advanced Usage](#Advanced-Usage)
--   [API](#API)
--   [Development](#Development)
-
-> ⚠️ Please see `Plunge` [Policy & Assumptions](#plunge-policies) as well as `Unbrew` [Policy & Assumptions](#unbrew-policies) for a list of expected outputs for specific edge-case inputs
-
 ## Purpose
 
 This package is meant to be used as an additional utility package within ELEVATOR's ecosystem regarding
