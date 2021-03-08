@@ -40,13 +40,13 @@ Note that the `extractUser()` call must make a few policy decisions about what t
 - **User Input has special characters in it**: In the event of special characters, only `@` symbols are removed from the user input. Usernames such as `@#myU$er` would result in `#myU$ser`.
 - **User Input has a url with the wrong domain in it**: In the event of a url from the wrong origin, an empty string will be returned. For example if the user input is `https://google.com/myUser`, `''` will be returned
 
-### `buildUrl(username<string>, type<string>)`
+### `buildUrl(username<string>, type<string>), linkType<SpotifyLink?>`
 
-Returns the absolute URL based on the `username` and `type` property. Here, `type` is a enumeration of pre-defined values marked as follows: `['facebook', 'instagram', 'twitter', 'soundcloud', 'youtube']`. If the user input is empty or malformed, an empty string will be returned.
+Returns the absolute URL based on the `username` and `type` property. To build Spotify the optional `linkType` (`['artist', 'user', 'track', 'playlist']`) parameter is also required. Here, `type` is a enumeration of pre-defined values marked as follows: `['facebook', 'instagram', 'twitter', 'soundcloud', 'youtube', 'spotify']`. If the user input is empty or malformed, an empty string will be returned.
 
-> In the event this documentation may be outdated, please refer to the ALL_SOCIAL_DOMAINS enumeration found in `src/enums.js`
+It is important to note that `youtube` & `spotify` links are an exception in parsing strategy given that their websites have several strategies for redirecting a user to a specified profile.
 
-It is important to note that `youtube` links are an exception in parsing strategy given that their website has several strategies for redirecting a user to a specified user's channel. In specific, they have the following url patterns:
+For YouTube, they have the following url patterns:
 
 ```
 Catch All: youtube.com/myUser -> Can refer to a shortlnk for custom channel names or legacy usernames
@@ -68,6 +68,19 @@ UH1234234 => https://www.youtube.com/channel/UH1234234
 
 You can read more about this URL scheme here: [Understanding YouTube Channel IDs](https://support.google.com/youtube/answer/6180214?hl=en&ref_topic=9257109)
 
+For Spotify, they have the following url patterns:
+
+User: `https://open.spotify.com/user/SPOTIFY_ID` | `https://open.spotify.com/user/myUser`
+-> Usernames can be actual usernames or standard Spotify Ids
+Artist: `https://open.spotify.com/artist/SPOTIFY_ID`
+Playlist: `https://open.spotify.com/playlist/SPOTIFY_ID`
+Track: `https://open.spotify.com/track/SPOTIFY_ID`
+
+Legacy: Same as any of the above simply uses `play.` instead of `open.`
+open.spotify.com/user/myUser
+
+SPOTIFY_IDs are typically number & letter combinations between 10
+
 #### buildUrl Policies
 
 - **User Input is empty**: Will output an empty string "".
@@ -77,4 +90,4 @@ You can read more about this URL scheme here: [Understanding YouTube Channel IDs
 
 ### `isValidDomain(url<string>)`
 
-Returns `true` if the specified domain is within the `ALL_SOCIAL_DOMAINS` enumeration found in `src/enums.js`. Otherwise were return `false`.
+Returns `true` if the specified domain is valid supported domain with proper user/id. Otherwise were return `false`.
